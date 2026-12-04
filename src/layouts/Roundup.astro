@@ -1,0 +1,40 @@
+---
+import Base from './Base.astro';
+import Disclosure from '../components/Disclosure.astro';
+const { frontmatter } = Astro.props;
+const { title, description, products = [] } = frontmatter;
+---
+<Base title={title} description={description}>
+  <article>
+    <h1>{title}</h1>
+    <p class="lede">{description}</p>
+    <Disclosure />
+
+    <ol class="products">
+      {products.map((p, i) => (
+        <li class="product">
+          <span class="rank" aria-hidden="true">{i + 1}</span>
+          <div>
+            <h3>{p.name}</h3>
+            <p>{p.take}</p>
+          </div>
+          <span class="price">{p.price}</span>
+          <a
+            class="buy"
+            href={p.url || undefined}
+            aria-disabled={p.url ? undefined : 'true'}
+            rel="sponsored nofollow noopener"
+            target="_blank"
+          >{p.url ? 'Check price on Amazon' : 'Link not added yet'}</a>
+        </li>
+      ))}
+    </ol>
+
+    <div class="prose"><slot /></div>
+
+    <aside class="cta-box">
+      <h3>Want a site like this?</h3>
+      <p>I build fast websites for small businesses. <a href="/about">See how I work</a>.</p>
+    </aside>
+  </article>
+</Base>

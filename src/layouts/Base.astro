@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+const { title, description = 'Desk gadgets and AI tools for developers and remote workers.' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = title === 'Nexora' ? 'Nexora | AI & Tech Lifestyle' : `${title} | Nexora`;
+
+// Pinterest: claim your website under Settings > Claimed accounts, choose the
+// "add HTML tag" option, and paste the content value here.
+const PINTEREST_VERIFY = '';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {PINTEREST_VERIFY && <meta name="p:domain_verify" content={PINTEREST_VERIFY} />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">Nexora</a>
+        <nav class="nav" aria-label="Main">
+          <a href="/">Roundups</a>
+          <a href="/about">About</a>
+          <a href="/disclosure">Disclosure</a>
+        </nav>
+      </div>
+    </header>
+    <main><div class="wrap"><slot /></div></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Nexora is an independent site. Product links may earn a commission. <a href="/disclosure">Disclosure</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
