@@ -1,0 +1,90 @@
+{
+  "desk-gadgets": {
+    "board": "Tech Gadgets",
+    "roundup": {
+      "headline": "4 desk upgrades under ₹1,500",
+      "sub": "A cleaner developer setup",
+      "title": "4 Desk Upgrades Under ₹1,500 for a Clean Developer Setup",
+      "description": "Small, cheap desk upgrades for coding, studying and remote work: a laptop stand, focus timer, phone stand and cable clips. Ranked list with prices in India. Tap through for the full list."
+    },
+    "products": [
+      {
+        "headline": "Laptop stand for better posture",
+        "sub": "Fits laptops up to 15.6 inch",
+        "title": "Laptop Stand for Better Posture at Your Desk",
+        "description": "A foldable laptop stand lifts your screen toward eye level so you slouch less during long coding or study sessions. Fits laptops up to 15.6 inch. Pair it with an external keyboard. See the full desk setup list.",
+        "short": "Laptop stand"
+      },
+      {
+        "headline": "A focus timer for your desk",
+        "sub": "Start a session without your phone",
+        "title": "A Focus Timer for Your Desk: Skip the Phone",
+        "description": "A physical countdown timer lets you start a focus session without picking up your phone. Handy for Pomodoro-style study and work blocks. More desk upgrades under ₹1,500 on the site.",
+        "short": "Focus timer"
+      },
+      {
+        "headline": "Foldable phone stand",
+        "sub": "For calls, notes and video lessons",
+        "title": "Foldable Phone Stand for Your Desk Setup, Under ₹300",
+        "description": "A foldable, adjustable phone stand keeps your phone upright for calls, notes and video lessons. Small enough to toss in a bag. See four cheap desk upgrades in the full list.",
+        "short": "Phone stand"
+      },
+      {
+        "headline": "Magnetic cable clips",
+        "sub": "Stop cables sliding behind the desk",
+        "title": "Cable Management Idea: Magnetic Cable Clips for Your Desk",
+        "description": "Stop charging cables from sliding behind your desk. Stick magnetic clips to the edge of your desk and keep cables in reach. One of four cheap desk upgrades in the full list.",
+        "short": "Cable clips"
+      }
+    ]
+  },
+  "coding-setup": {
+    "board": "Coding Setup Ideas",
+    "roundup": {
+      "headline": "4 cheap comfort upgrades for long coding sessions",
+      "sub": "Back, feet and wrist support",
+      "title": "4 Cheap Comfort Upgrades for Long Coding Sessions (Under ₹1,500)",
+      "description": "Sitting and coding for hours? These four small upgrades are about comfort: a back support cushion, footrest, wrist rest and desk mat. Each is under ₹1,500, with prices in India. Tap through to see all four.",
+      "variants": [
+        {
+          "title": "Desk Comfort Ideas for Developers: Back, Feet and Wrist Support",
+          "description": "Spending hours at a desk? Here are four low-cost ideas for a more comfortable coding setup: a back support cushion, an adjustable footrest, a wrist rest and an extended desk mat. All under ₹1,500, with prices in India. See the full list."
+        },
+        {
+          "title": "Budget Ergonomic Desk Setup Ideas for Long Coding Sessions",
+          "description": "A cheap ergonomic desk setup starts with small changes. This list covers four budget picks for back, feet and wrist comfort, plus a desk mat for your keyboard and mouse. Prices in India, all under ₹1,500."
+        }
+      ]
+    },
+    "products": [
+      {
+        "short": "Back cushion",
+        "headline": "Back support cushion for your chair",
+        "sub": "Memory foam, washable cover",
+        "title": "Back Support Cushion for Your Office Chair",
+        "description": "A memory foam backrest cushion can make a basic chair feel more supportive during long coding sessions. This one has a washable cover. One of four cheap comfort upgrades, see the full list."
+      },
+      {
+        "short": "Footrest",
+        "headline": "Footrest for long sitting hours",
+        "sub": "Adjustable 4 and 6 inch",
+        "title": "Adjustable Under-Desk Footrest for Long Sitting Hours",
+        "description": "If your feet don't rest flat on the floor, an adjustable footrest can make long sitting sessions more comfortable. This type has two height settings. See all four comfort upgrades in the full list."
+      },
+      {
+        "short": "Wrist rest",
+        "headline": "Wrist rest for typing comfort",
+        "sub": "Memory foam keyboard support",
+        "title": "Memory Foam Wrist Rest for Typing Comfort",
+        "description": "A memory foam wrist rest gives your wrists a softer place to rest while you type. A small, cheap upgrade for any desk. One of four picks in the full comfort list."
+      },
+      {
+        "short": "Desk mat",
+        "headline": "One big desk mat for keyboard and mouse",
+        "sub": "Non-slip base, stitched edges",
+        "title": "Extended Desk Mat for Keyboard and Mouse Setup",
+        "description": "A full-width desk mat gives your keyboard and mouse one smooth surface and keeps your wrists off a hard desk edge. Choose a size that fits your desk. See all four comfort upgrades in the full list."
+      }
+    ]
+  }
+}
