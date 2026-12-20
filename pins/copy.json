@@ -5,7 +5,21 @@
       "headline": "4 desk upgrades under ₹1,500",
       "sub": "A cleaner developer setup",
       "title": "4 Desk Upgrades Under ₹1,500 for a Clean Developer Setup",
-      "description": "Small, cheap desk upgrades for coding, studying and remote work: a laptop stand, focus timer, phone stand and cable clips. Ranked list with prices in India. Tap through for the full list."
+      "description": "Small, cheap desk upgrades for coding, studying and remote work: a laptop stand, focus timer, phone stand and cable clips. Ranked list with prices in India. Tap through for the full list.",
+      "variants": [
+        {
+          "title": "Cheap Desk Accessories for a Clean Developer Setup (India)",
+          "description": "Looking for desk accessories that actually tidy up your workspace? This list has four cheap picks: a laptop stand, a focus timer, a phone stand and cable clips. All under ₹1,500, with prices in India."
+        },
+        {
+          "title": "Minimalist Desk Setup Ideas for Programmers on a Budget",
+          "description": "A minimalist desk setup doesn't need to cost much. Four small upgrades for coding and studying, from a laptop stand to cable clips, all under ₹1,500."
+        },
+        {
+          "title": "Desk Organization Ideas: 4 Cheap Gadgets for a Tidy Workspace",
+          "description": "Small desk gadgets that reduce clutter and help you focus: a laptop stand, countdown timer, phone stand and magnetic cable clips. See prices and details in the full list."
+        }
+      ]
     },
     "products": [
       {
@@ -53,6 +67,14 @@
         {
           "title": "Budget Ergonomic Desk Setup Ideas for Long Coding Sessions",
           "description": "A cheap ergonomic desk setup starts with small changes. This list covers four budget picks for back, feet and wrist comfort, plus a desk mat for your keyboard and mouse. Prices in India, all under ₹1,500."
+        },
+        {
+          "title": "Ergonomic Desk Accessories for Programmers: Back, Feet and Wrists",
+          "description": "Long hours at a desk? These four budget ergonomic accessories cover your back, feet and wrists, plus a desk mat for your keyboard and mouse. All under ₹1,500, with prices in India."
+        },
+        {
+          "title": "Work From Home Desk Comfort Ideas Under ₹1,500",
+          "description": "Make a work-from-home desk more comfortable without a big budget: a back support cushion, footrest, wrist rest and extended desk mat. See all four picks with prices."
         }
       ]
     },

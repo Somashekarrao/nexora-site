@@ -18,6 +18,7 @@ const POST_HOUR = 15;                                 // UTC hour. Pinterest rea
 //   --start=DATE   first publish day (YYYY-MM-DD). Default: tomorrow.
 const ARGS = process.argv.slice(2);
 const ONLY_PHOTO = ARGS.includes('--only-photo');
+const READY_ONLY = ARGS.includes('--ready-only'); // only add images from pins/ready (skip text and photo pins)
 const START = (ARGS.find((a) => a.startsWith('--start=')) || '').split('=')[1];
 //   --only=NAME    only handle roundup files whose name contains NAME (e.g. --only=coding-setup)
 const ONLY = (ARGS.find((a) => a.startsWith('--only=')) || '').split('=')[1];
@@ -177,7 +178,7 @@ for (const f of fs.readdirSync(ROUNDUPS).filter((x) => x.endsWith('.md') && (!ON
     })),
   ];
 
-  for (const p of ONLY_PHOTO ? [] : pins) {
+  for (const p of ONLY_PHOTO || READY_ONLY ? [] : pins) {
     const file = `${p.id}.png`;
     await render(p, file);
     rows.push([p.title, `${SITE}/pins/${file}`, board, '', p.description, link, when(), '']);
@@ -200,7 +201,7 @@ for (const f of fs.readdirSync(ROUNDUPS).filter((x) => x.endsWith('.md') && (!ON
       description: c.products?.[i]?.description || `${p.take} See the full list.`,
     })),
   ];
-  for (const p of photoPins) {
+  for (const p of READY_ONLY ? [] : photoPins) {
     if (!p.bg) continue;
     const file = `${p.id}-photo.png`;
     await renderPhoto(p, file);
@@ -210,21 +211,26 @@ for (const f of fs.readdirSync(ROUNDUPS).filter((x) => x.endsWith('.md') && (!ON
 
   // Ready-made images (for example an infographic you made in an AI image tool):
   // put them in pins/ready/ and start the file name with the roundup file name.
+  // After a successful upload, move them to pins/done/ so they are not added again.
+  // Files in done/ still count for numbering, so every image gets its own title.
   const READY = path.join(ROOT, 'pins/ready');
-  if (fs.existsSync(READY)) {
-    const readyFiles = fs.readdirSync(READY).filter((x) => x.startsWith(slug) && /\.(png|jpe?g)$/i.test(x)).sort();
-    readyFiles.forEach((rf, idx) => {
-      fs.copyFileSync(path.join(READY, rf), path.join(OUT_IMG, rf));
-      // Pinterest rejects two pins with the same title in one upload, so the 2nd, 3rd... image
-      // use titles/descriptions from "variants" in copy.json (or get a number added).
-      const v = idx === 0 ? {} : c.roundup?.variants?.[idx - 1] || {};
-      const baseTitle = c.roundup?.title || data.title;
-      const title = v.title || (idx === 0 ? baseTitle : `${baseTitle} (${idx + 1})`);
-      const desc = v.description || c.roundup?.description || data.description;
-      rows.push([title, `${SITE}/pins/${rf}`, board, '', desc, link, when(), '']);
-      console.log('added', rf);
-    });
-  }
+  const DONE = path.join(ROOT, 'pins/done');
+  const list = (dir) => (fs.existsSync(dir)
+    ? fs.readdirSync(dir).filter((x) => x.startsWith(slug) && /\.(png|jpe?g)$/i.test(x)).map((x) => ({ name: x, dir }))
+    : []);
+  const all = [...list(READY), ...list(DONE)].sort((a, b) => a.name.localeCompare(b.name));
+  all.forEach((f, idx) => {
+    if (f.dir !== READY) return;
+    fs.copyFileSync(path.join(READY, f.name), path.join(OUT_IMG, f.name));
+    // Pinterest rejects two pins with the same title in one upload, so the 2nd, 3rd... image
+    // use titles/descriptions from "variants" in copy.json (or get a number added).
+    const v = idx === 0 ? {} : c.roundup?.variants?.[idx - 1] || {};
+    const baseTitle = c.roundup?.title || data.title;
+    const title = v.title || (idx === 0 ? baseTitle : `${baseTitle} (${idx + 1})`);
+    const desc = v.description || c.roundup?.description || data.description;
+    rows.push([title, `${SITE}/pins/${f.name}`, board, '', desc, link, when(), '']);
+    console.log('added', f.name);
+  });
 }
 
 const header = ['Title', 'Media URL', 'Pinterest board', 'Thumbnail', 'Description', 'Link', 'Publish date', 'Keywords'];
